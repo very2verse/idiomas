@@ -3,7 +3,7 @@
 // Without those keys nothing is served: the visitor is sent to index.html, which asks for the password.
 // (Same scheme as anthropeum-web, with its own names: «idi-vault», «idi:».)
 const PUBLIC = new Set(["", "index.html", "404.html", "sw.js", "vault.json", ".nojekyll",
-  "icon.svg", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"]);
+  "icon.svg", "favicon.ico", "favicon-16.png", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"]);
 const TYPES = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", json: "application/json", txt: "text/plain; charset=utf-8",
   jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", svg: "image/svg+xml", webp: "image/webp", css: "text/css; charset=utf-8",
   woff2: "font/woff2", mp3: "audio/mpeg" };
