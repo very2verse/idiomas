@@ -49,7 +49,7 @@ self.addEventListener("fetch", e => {
   const req = e.request, u = new URL(req.url);
   if (req.method !== "GET" || u.origin !== location.origin || !u.pathname.startsWith(SCOPE)) return;
   let rel = decodeURIComponent(u.pathname.slice(SCOPE.length));
-  if (PUBLIC.has(rel) || rel.startsWith("e/")) return;
+  if (PUBLIC.has(rel) || rel.startsWith("e/") || rel.startsWith("ico/")) return;   // ico/<lang>/: each page's own icons
   if (rel.endsWith("/")) rel += "index.html"; // de/ → de/index.html
   e.respondWith(serve(rel, req, u));
 });

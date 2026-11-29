@@ -1,0 +1,23 @@
+{
+  "name": "다시 한국어",
+  "short_name": "다시 한국어",
+  "start_url": "../../ko/",
+  "scope": "../../",
+  "display": "standalone",
+  "background_color": "#f3ede1",
+  "theme_color": "#f3ede1",
+  "icons": [
+    {
+      "src": "icon-192.png?v=1",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png?v=1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
