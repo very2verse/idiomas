@@ -60,7 +60,9 @@ async function serve(rel, req, u) {
   if (!k) return req.mode === "navigate" ? toLogin() : new Response("locked", { status: 403 });
   // a language folder without the slash (…/de) → …/de/, so the page's relative files resolve inside it
   if (req.mode === "navigate" && !/\.[a-z0-9]+$/i.test(rel)) return Response.redirect(SCOPE + rel + "/" + u.search + u.hash, 302);
-  const r = await fetch(SCOPE + "e/" + await nameOf(k, rel) + ".bin", { cache: u.search ? "no-cache" : "default" });
+  // pages ask GitHub each time whether there is a newer version (a quick check), so a change shows at once, not after
+  // the 10 minutes GitHub Pages lets browsers keep a file; data files may come from the browser's copy
+  const r = await fetch(SCOPE + "e/" + await nameOf(k, rel) + ".bin", { cache: u.search || req.mode === "navigate" || /\.html$/.test(rel) ? "no-cache" : "default" });
   if (!r.ok) return new Response("not found", { status: 404 });
   let body;
   try { const b = new Uint8Array(await r.arrayBuffer()); body = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, k.enc, b.slice(12)); }
