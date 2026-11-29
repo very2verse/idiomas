@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" shape-rendering="crispEdges">
+  <!-- the home-screen / installed-app icon: the same floppy as icon.svg, smaller, so the rounded or round masks of
+       phones and tablets never cut its corners (it stays inside the central safe circle) -->
+  <rect width="50" height="50" fill="#c9c2b2"/>
+  <g transform="translate(9 9)">
+    <path d="M2 2h24l4 4v24H2z" fill="#1d1d1b"/>
+    <rect x="8" y="2" width="14" height="8" fill="#e9e4d8"/>
+    <rect x="16" y="4" width="4" height="4" fill="#1d1d1b"/>
+    <path d="M13 12h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1h-6v-1h-2v-1h-1v-1H9v-2H8v-6h1v-2h1v-1h1v-1h2z" fill="#4f86c6"/>
+    <path d="M12 14h3v1h2v2h-1v1h-2v2h-1v1h-2v-2h-1v-3h1v-1h1zM18 15h3v1h1v2h-1v1h-1v2h-2v-2h-1v-2h1zM15 23h3v1h1v1h-2v1h-2v-1h-1v-1h1z" fill="#e9dfb8"/>
+    <path d="M13 12h2v1h-2z" fill="#ffffff" opacity=".6"/>
+  </g>
+</svg>
