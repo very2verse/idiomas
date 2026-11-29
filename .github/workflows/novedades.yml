@@ -1,0 +1,45 @@
+name: novedades
+# New podcast episodes for Hören / 듣기 («Subidos: hoy · 3 días · 5 días»). The job is encrypted in e/ like the rest
+# of the site and is decrypted here with the IDI_SECRET secret (the content of tools/secret.json); its result is
+# encrypted again (novedades.json). 06:10, 13:10 and 19:10 Madrid time in winter.
+on:
+  schedule:
+    - cron: "10 5 * * *"
+    - cron: "10 12 * * *"
+    - cron: "10 18 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: novedades
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Run
+        env:
+          IDI_SECRET: ${{ secrets.IDI_SECRET }}
+        run: |
+          node --input-type=module -e '
+          import { webcrypto as C } from "node:crypto"; import fs from "node:fs";
+          const s = JSON.parse(process.env.IDI_SECRET), u = b => new Uint8Array(Buffer.from(b, "base64"));
+          const mac = await C.subtle.importKey("raw", u(s.mac), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+          const enc = await C.subtle.importKey("raw", u(s.enc), "AES-GCM", false, ["decrypt"]);
+          const n = Buffer.from(new Uint8Array(await C.subtle.sign("HMAC", mac, new TextEncoder().encode("idi:tools/novedades.mjs")))).toString("hex").slice(0, 32);
+          const b = new Uint8Array(fs.readFileSync("e/" + n + ".bin"));
+          fs.writeFileSync(process.env.RUNNER_TEMP + "/run.mjs", Buffer.from(await C.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, enc, b.slice(12))));'
+          node "$RUNNER_TEMP/run.mjs"
+      - name: Publish
+        run: |
+          git config user.name archive
+          git config user.email archive@users.noreply.github.com
+          git add -A e
+          git diff --cached --quiet && exit 0
+          git commit -q -m novedades
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1
