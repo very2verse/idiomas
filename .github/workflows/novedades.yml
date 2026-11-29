@@ -1,5 +1,5 @@
 name: novedades
-# New podcast episodes for Hören / 듣기 («Subidos: hoy · 3 días · 5 días»). The job is encrypted in e/ like the rest
+# New podcast episodes for Hören / 듣기 («Subidos: 3 días · 7 días · mes»). The job is encrypted in e/ like the rest
 # of the site and is decrypted here with the IDI_SECRET secret (the content of tools/secret.json); its result is
 # encrypted again (novedades.json). 06:10, 13:10 and 19:10 Madrid time in winter.
 on:
